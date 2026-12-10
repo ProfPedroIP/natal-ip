@@ -54,8 +54,15 @@ input:focus{outline:none;border-color:var(--roxo)}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .foot{padding-top:12px;border-top:2px dashed var(--line)}
 .msg{margin:0;font-size:15px;line-height:1.45}
-.sig{margin:2px 0 0;font:700 32px/1.1 Caveat,cursive;color:var(--roxo)}
-@media (max-height:690px){.lights{height:32px}.ded{font-size:21px}h1{font-size:26px;margin-bottom:4px}.lede{font-size:14px}.tree{width:90px;height:112px}.hint{display:none}.head{margin-bottom:8px}input{padding:9px 14px}.foot{padding-top:8px}.msg{font-size:14px}.sig{font-size:26px}}
+.sigrow{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-top:2px}
+.sig{margin:0;font:700 29px/1.1 Caveat,cursive;color:var(--roxo)}
+.share{display:inline-flex;align-items:center;gap:5px;font:600 13px Fredoka,system-ui,sans-serif;color:#fff;background:var(--roxo);border:0;border-radius:999px;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.share:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.share:disabled{opacity:.7}
+.share svg{width:17px;height:17px;flex:none}
+.toast{position:fixed;left:50%;bottom:18px;z-index:5;transform:translateX(-50%);max-width:90vw;padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-height:690px){.lights{height:32px}.ded{font-size:21px}h1{font-size:26px;margin-bottom:4px}.lede{font-size:14px}.tree{width:90px;height:112px}.hint{display:none}.head{margin-bottom:8px}input{padding:9px 14px}.foot{padding-top:8px}.msg{font-size:14px}.sig{font-size:25px}}
 @media (prefers-reduced-motion:reduce){.bulb,.new{animation:none}}
 </style>
 </head>
@@ -109,8 +116,12 @@ input:focus{outline:none;border-color:var(--roxo)}
   <div class="box"><div class="list" id="lista"></div></div>
   <div class="foot">
     <p class="msg">Nos dados e na matemática, ter os números corretos faz toda a diferença. Mas, no dia a dia, o que faz a diferença é estar com as pessoas certas. Muito obrigado pela parceria!</p>
-    <p class="sig" id="sig">Com carinho, Pedro</p>
+    <div class="sigrow">
+      <p class="sig" id="sig">Com carinho, Pedro</p>
+      <button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Postar no story</button>
+    </div>
   </div>
+  <p class="toast" id="toast" role="status"></p>
 </main>
 <script>
 {
@@ -212,7 +223,127 @@ if (q.get('de')) $('#sig').textContent = 'Com carinho, ' + q.get('de').slice(0, 
 inp.value = (q.get('nome') || '').slice(0, 40);
 lights();
 render();
-inp.addEventListener('input', render);
+let pre;
+inp.addEventListener('input', () => { render(); clearTimeout(pre); pre = setTimeout(makeStory, 600); });
+
+// imagem 1080x1920 para o story; fica pronta antes do toque, porque o compartilhamento precisa sair do clique na hora
+const story = {key: '', file: null, job: null};
+function wrap(x, text, max){
+  const out = []; let cur = '';
+  for (const w of text.split(' ')){ const t = cur ? cur + ' ' + w : w; if (cur && x.measureText(t).width > max){ out.push(cur); cur = w; } else cur = t; }
+  if (cur) out.push(cur);
+  return out;
+}
+function treeImg(){
+  if (treeImg.p) return treeImg.p;
+  const svg = document.querySelector('.tree').cloneNode(true);
+  svg.setAttribute('width', '270'); svg.setAttribute('height', '338');
+  const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  return treeImg.p = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+}
+async function draw(name, data){
+  try { await Promise.all(['600 92px Fredoka','500 60px Fredoka','700 66px Caveat'].map(f => document.fonts.load(f))); } catch (e) {}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f7f2fb'; x.fillRect(0, 0, W, H);
+  for (const [bx, by, col, r] of [[.88,.06,'251,214,227',.5],[.06,.3,'227,220,246',.55],[.96,.58,'214,239,226',.45],[.12,.96,'255,240,196',.55],[.7,1,'246,220,239',.4]]){
+    const g = x.createRadialGradient(bx * W, by * H, 0, bx * W, by * H, r * H);
+    g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(.35, `rgba(${col},1)`); g.addColorStop(1, `rgba(${col},0)`);
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+  }
+  x.strokeStyle = 'rgba(101,99,154,.7)'; x.lineWidth = 4; x.beginPath(); x.moveTo(0, 14);
+  for (let a = 0; a < W; a += 270) x.quadraticCurveTo(a + 135, 74, a + 270, 14);
+  x.stroke();
+  const cols = ['#f9b233','#65639a','#f28aa8','#5fae88'];
+  for (let i = 0; i < 16; i++){
+    const bx = 34 + i * 67.5, t = (bx % 270) / 270, by = 14 + 120 * t * (1 - t);
+    x.fillStyle = '#65639a'; x.fillRect(bx - 8, by - 4, 16, 14);
+    x.fillStyle = cols[i % 4]; x.beginPath(); x.ellipse(bx, by + 30, 14, 21, 0, 0, 7); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.ellipse(bx - 5, by + 21, 4, 7, 0, 0, 7); x.fill();
+  }
+  const im = await treeImg();
+  if (im) x.drawImage(im, W - 320, 120, 230, 288);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  let y = 220;
+  x.font = '700 58px Caveat, cursive'; x.fillStyle = '#c75a80';
+  for (const l of wrap(x, 'Um cartão do Pedro para você', 640)){ x.fillText(l, 90, y); y += 64; }
+  x.font = '600 100px Fredoka, sans-serif';
+  const ft = Math.max(64, Math.min(92, 640 / (x.measureText(titulo.textContent).width / 100)));
+  x.font = `600 ${ft}px Fredoka, sans-serif`; x.fillStyle = '#65639a';
+  y += ft * .95 - 20;
+  for (const l of wrap(x, titulo.textContent, 640)){ x.fillText(l, 90, y); y += ft * 1.05; }
+  y += 4; x.font = '400 38px system-ui, sans-serif'; x.fillStyle = '#6c6884';
+  for (const l of wrap(x, 'Celebrando o encerramento de mais um ano no Instituto Ponte.', 640)){ x.fillText(l, 90, y); y += 52; }
+  const top = Math.max(y, 408) + 50;
+  x.font = '500 32px Fredoka, sans-serif'; x.fillStyle = '#6c6884';
+  x.fillText('Faça o seu: profpedroip.github.io/natal-ip', 90, H - 70);
+  x.font = '700 92px Caveat, cursive'; x.fillStyle = '#65639a';
+  x.fillText($('#sig').textContent, 90, H - 160);
+  x.font = '400 38px system-ui, sans-serif'; x.fillStyle = '#2f2c48';
+  const msg = wrap(x, $('.msg').textContent, 900);
+  let my = H - 260 - (msg.length - 1) * 52;
+  const dash = my - 75;
+  msg.forEach((l, i) => x.fillText(l, 90, my + i * 52));
+  x.setLineDash([14, 12]); x.strokeStyle = 'rgba(101,99,154,.35)'; x.lineWidth = 4;
+  x.beginPath(); x.moveTo(90, dash); x.lineTo(W - 90, dash); x.stroke(); x.setLineDash([]);
+  const words = data.filter(r => !r.gap), gaps = data.length - words.length;
+  x.font = '500 100px Fredoka, sans-serif';
+  const longest = Math.max(...words.map(r => x.measureText(r.w).width)) / 100;
+  const areaH = dash - 50 - top;
+  const fs = Math.min(76, (W - 180) / (1.7 + longest), areaH / ((words.length + gaps * .26) * 1.55));
+  const rowH = fs * 1.55, gapH = fs * .4, blockW = fs * (1.7 + longest);
+  const x0 = (W - blockW) / 2, cx = x0 + fs * .6;
+  let ry = top + (areaH - (words.length * rowH + gaps * gapH)) / 2;
+  const centers = [];
+  let k = 0;
+  for (const r of data){
+    if (r.gap){ ry += gapH; continue; }
+    centers.push([ry + rowH / 2, r, k++ % 2]); ry += rowH;
+  }
+  x.fillStyle = 'rgba(101,99,154,.35)';
+  x.fillRect(cx - 2, centers[0][0], 4, centers[centers.length - 1][0] - centers[0][0]);
+  x.textBaseline = 'middle';
+  for (const [cy, r, odd] of centers){
+    x.fillStyle = odd ? '#f9b233' : '#65639a'; x.beginPath(); x.arc(cx, cy, fs * .6, 0, 7); x.fill();
+    x.font = `600 ${fs * .8}px Fredoka, sans-serif`; x.textAlign = 'center';
+    x.fillStyle = odd ? '#65639a' : '#f9b233'; x.fillText(r.w[r.i].toUpperCase(), cx, cy + fs * .04);
+    x.textAlign = 'left';
+    let tx = x0 + fs * 1.7;
+    const parts = [[r.w.slice(0, r.i), 500, '#2f2c48'], [r.w[r.i], 600, odd ? '#b87300' : '#65639a'], [r.w.slice(r.i + 1), 500, '#2f2c48']];
+    for (const [t, wgt, col] of parts){ if (!t) continue; x.font = `${wgt} ${fs}px Fredoka, sans-serif`; x.fillStyle = col; x.fillText(t, tx, cy); tx += x.measureText(t).width; }
+  }
+  const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+  return blob ? new File([blob], 'cartao-de-natal.png', {type: 'image/png'}) : null;
+}
+function makeStory(){
+  const name = inp.value.trim();
+  if (!name || !rows.some(r => !r.gap)) return Promise.resolve(null);
+  if (story.key === name && (story.file || story.job)) return story.file ? Promise.resolve(story.file) : story.job;
+  story.key = name; story.file = null;
+  const job = story.job = draw(name, rows.slice()).then(f => { if (story.job === job){ story.file = f; story.job = null; } return f; }).catch(() => null);
+  return job;
+}
+const toastEl = $('#toast');
+function toast(t){ toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('on'), 3500); }
+function baixar(f){
+  const u = URL.createObjectURL(f), a = document.createElement('a');
+  a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+  toast('Imagem salva! Abra o Instagram e poste nos stories.');
+}
+const btn = $('#share');
+btn.addEventListener('click', async () => {
+  const name = inp.value.trim();
+  if (!name){ toast('Digite seu nome primeiro.'); inp.focus(); return; }
+  let f = story.key === name ? story.file : null;
+  if (!f){ btn.disabled = true; f = await makeStory(); btn.disabled = false; }
+  if (!f){ toast('Não consegui gerar a imagem. Tente de novo.'); return; }
+  if (navigator.canShare && navigator.canShare({files: [f]})){
+    try { await navigator.share({files: [f]}); }
+    catch (e) { if (e.name !== 'AbortError') baixar(f); }
+  } else baixar(f);
+});
+if (inp.value.trim()) makeStory();
 const ro = new ResizeObserver(fit); ro.observe(lista.parentElement);
 }
 </script>
