@@ -13,7 +13,7 @@
 <style>
 :root{--ink:#2f2c48;--mute:#6c6884;--roxo:#65639a;--amarelo:#f9b233;--ouro:#b87300;--rosa:#c75a80;--line:rgba(101,99,154,.28)}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{margin:0}
 html{background:#f7f2fb}
 body{color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   background:
@@ -25,20 +25,20 @@ body{color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sa
     #f7f2fb}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .6 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-main{position:relative;z-index:1;height:100%;max-width:460px;margin:0 auto;padding:0 20px 14px;display:flex;flex-direction:column}
+main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:460px;margin:0 auto;padding:0 20px 14px;display:flex;flex-direction:column}
 .lights{display:block;width:calc(100% + 40px);margin:0 -20px 2px;height:40px;flex:none}
 .bulb{animation:pisca 2.4s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes pisca{0%,100%{opacity:1}50%{opacity:.5}}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end;margin-bottom:10px}
-.ded{margin:0 0 2px;font:700 25px/1.05 Caveat,cursive;color:var(--rosa)}
-h1{font:600 31px/1.08 Fredoka,system-ui,sans-serif;margin:0 0 6px;color:var(--roxo)}
+.ded{margin:0 0 2px;font:700 23px/1.05 Caveat,cursive;color:var(--rosa)}
+h1{font:600 30px/1.08 Fredoka,system-ui,sans-serif;margin:0 0 4px;color:var(--roxo)}
 .lede{margin:0;color:var(--mute);font-size:15px;line-height:1.4}
-.tree{width:112px;height:140px;display:block}
+.tree{width:100px;height:125px;display:block}
 .hint{margin:0 0 6px;font-size:14px;color:var(--mute)}
-input{width:100%;font:inherit;font-size:18px;padding:11px 14px;border:2px solid #d9d2ee;border-radius:14px;color:var(--ink);background:rgba(255,255,255,.8)}
+input{width:100%;font:inherit;font-size:17px;padding:10px 14px;border:2px solid #d9d2ee;border-radius:14px;color:var(--ink);background:rgba(255,255,255,.8)}
 input::placeholder{color:#a19cb8}
 input:focus{outline:none;border-color:var(--roxo)}
-.box{flex:1 1 0;min-height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px 0}
+.box{flex:1 0 auto;min-height:110px;display:flex;align-items:center;justify-content:center;padding:8px 0}
 .list{position:relative;font:500 24px/1.4 Fredoka,system-ui,sans-serif}
 .list::before{content:"";position:absolute;left:.6em;top:.7em;bottom:.7em;width:2px;margin-left:-1px;background:var(--roxo);opacity:.35}
 .row{position:relative;display:flex;align-items:center;gap:.5em;padding:.07em 0;white-space:pre}
@@ -53,16 +53,18 @@ input:focus{outline:none;border-color:var(--roxo)}
 .new{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .foot{padding-top:12px;border-top:2px dashed var(--line)}
-.msg{margin:0;font-size:15px;line-height:1.45}
+.msg{margin:0;font-size:14.5px;line-height:1.42}
 .sigrow{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-top:2px}
 .sig{margin:0;font:700 29px/1.1 Caveat,cursive;color:var(--roxo)}
 .share{display:inline-flex;align-items:center;gap:5px;font:600 13px Fredoka,system-ui,sans-serif;color:#fff;background:var(--roxo);border:0;border-radius:999px;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.ps{margin:4px 0 0;font:600 20px/1.12 Caveat,cursive;color:var(--mute)}
+.ps b{color:var(--rosa);font-weight:700}
 .share:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
 .share:disabled{opacity:.7}
 .share svg{width:17px;height:17px;flex:none}
 .toast{position:fixed;left:50%;bottom:18px;z-index:5;transform:translateX(-50%);max-width:90vw;padding:10px 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
-@media (max-height:690px){.lights{height:32px}.ded{font-size:21px}h1{font-size:26px;margin-bottom:4px}.lede{font-size:14px}.tree{width:90px;height:112px}.hint{display:none}.head{margin-bottom:8px}input{padding:9px 14px}.foot{padding-top:8px}.msg{font-size:14px}.sig{font-size:25px}}
+@media (max-height:690px){.lights{height:32px}.ded{font-size:21px}h1{font-size:26px;margin-bottom:4px}.lede{font-size:14px}.tree{width:90px;height:112px}.hint{display:none}.head{margin-bottom:8px}input{padding:9px 14px}.foot{padding-top:8px}.msg{font-size:14px}.sig{font-size:25px}.ps{font-size:19px;margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.bulb,.new{animation:none}}
 </style>
 </head>
@@ -111,8 +113,7 @@ input:focus{outline:none;border-color:var(--roxo)}
       <rect x="80" y="130" width="22" height="12" rx="3" fill="#f28aa8"/><rect x="89" y="130" width="4" height="12" fill="#fff4d6"/>
     </svg>
   </div>
-  <p class="hint">Cada letra do seu nome vira uma palavra:</p>
-  <input id="nome" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Digite seu nome" aria-label="Seu nome">
+  <input id="nome" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Digite seu nome e veja suas palavras" aria-label="Seu nome">
   <div class="box"><div class="list" id="lista"></div></div>
   <div class="foot">
     <p class="msg">Nos dados e na matemática, ter os números corretos faz toda a diferença. Mas, no dia a dia, o que faz a diferença é estar com as pessoas certas. Muito obrigado pela parceria!</p>
@@ -120,6 +121,7 @@ input:focus{outline:none;border-color:var(--roxo)}
       <p class="sig" id="sig">Com carinho, Pedro</p>
       <button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Postar no story</button>
     </div>
+    <p class="ps" id="ps">P.S.: se em algum momento de 2027 você não souber para onde ir, <b>aponte</b> para o coração. Ou, separando: <b>a ponte</b>.</p>
   </div>
   <p class="toast" id="toast" role="status"></p>
 </main>
@@ -187,10 +189,12 @@ function fit(){
   if (!words.length) return;
   const longest = Math.max(...words.map(r => r.w.length));
   const lines = words.length + (rows.length - words.length) * 0.3;
-  const box = lista.parentElement;
+  const box = lista.parentElement, main = box.parentElement;
+  // espaço que sobra na tela para a lista; abaixo de 14px a página rola em vez de encolher mais
+  const livre = window.innerHeight - (main.offsetHeight - box.offsetHeight);
   const byW = box.clientWidth / (2.2 + longest * 0.56);
-  const byH = (box.clientHeight - 20) / (lines * 1.6);
-  lista.style.fontSize = Math.max(12, Math.min(27, byW, byH)).toFixed(1) + 'px';
+  const byH = (Math.max(110, livre) - 18) / (lines * 1.55);
+  lista.style.fontSize = Math.max(14, Math.min(27, byW, byH)).toFixed(1) + 'px';
 }
 function render(){
   const name = inp.value.trim();
@@ -276,12 +280,16 @@ async function draw(name, data){
   for (const l of wrap(x, 'Celebrando o encerramento de mais um ano no Instituto Ponte.', 640)){ x.fillText(l, 90, y); y += 52; }
   const top = Math.max(y, 408) + 50;
   x.font = '500 32px Fredoka, sans-serif'; x.fillStyle = '#6c6884';
-  x.fillText('Faça o seu: profpedroip.github.io/natal-ip', 90, H - 70);
+  x.fillText('Faça o seu: profpedroip.github.io/natal-ip', 90, H - 60);
+  x.font = '600 50px Caveat, cursive'; x.fillStyle = '#65639a';
+  const ps = wrap(x, $('#ps').textContent, 900), psY = H - 135 - (ps.length - 1) * 54;
+  ps.forEach((l, i) => x.fillText(l, 90, psY + i * 54));
+  const sigY = psY - 80;
   x.font = '700 92px Caveat, cursive'; x.fillStyle = '#65639a';
-  x.fillText($('#sig').textContent, 90, H - 160);
+  x.fillText($('#sig').textContent, 90, sigY);
   x.font = '400 38px system-ui, sans-serif'; x.fillStyle = '#2f2c48';
   const msg = wrap(x, $('.msg').textContent, 900);
-  let my = H - 260 - (msg.length - 1) * 52;
+  let my = sigY - 100 - (msg.length - 1) * 52;
   const dash = my - 75;
   msg.forEach((l, i) => x.fillText(l, 90, my + i * 52));
   x.setLineDash([14, 12]); x.strokeStyle = 'rgba(101,99,154,.35)'; x.lineWidth = 4;
@@ -344,7 +352,9 @@ btn.addEventListener('click', async () => {
   } else baixar(f);
 });
 if (inp.value.trim()) makeStory();
-const ro = new ResizeObserver(fit); ro.observe(lista.parentElement);
+const ro = new ResizeObserver(() => fit()); ro.observe(document.querySelector('.head'));
+window.addEventListener('resize', fit);
+if (document.fonts) document.fonts.ready.then(fit);
 }
 </script>
 </body>
