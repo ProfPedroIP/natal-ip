@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Natal!</title>
+<meta name="description" content="Um cartão de Natal do Pedro para você: digite seu nome e veja cada letra virar uma palavra do nosso ano no Instituto Ponte.">
+<meta property="og:title" content="Um cartão de Natal para você 🎄">
+<meta property="og:description" content="Digite seu nome e veja cada letra virar uma palavra do nosso ano no Instituto Ponte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a2840;--mute:#6b6980;--roxo:#65639a;--amarelo:#f9b233;--ouro:#b87300;--red:#d2283c;--line:#e4e2f0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#fbfaff}
+body{color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{height:100%;max-width:440px;margin:0 auto;padding:0 22px 18px;display:flex;flex-direction:column}
+.lights{display:block;width:calc(100% + 44px);margin:0 -22px 6px;height:46px;flex:none}
+.bulb{animation:pisca 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes pisca{0%,100%{opacity:1}50%{opacity:.45}}
+h1{font:600 32px/1.1 Fredoka,system-ui,sans-serif;margin:0 0 4px;color:var(--roxo)}
+.lede{margin:0 0 14px;color:var(--mute)}
+input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;color:var(--ink);background:#fff}
+input:focus{outline:none;border-color:var(--roxo)}
+.box{flex:1 1 0;min-height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px 0}
+.list{position:relative;font:500 24px/1.4 Fredoka,system-ui,sans-serif}
+.list::before{content:"";position:absolute;left:.6em;top:.7em;bottom:.7em;width:2px;margin-left:-1px;background:var(--roxo);opacity:.35}
+.row{position:relative;display:flex;align-items:center;gap:.5em;padding:.07em 0;white-space:pre}
+.row .l{flex:none;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;font-size:.8em;font-weight:600;line-height:1}
+.row.o .l{background:var(--roxo);color:var(--amarelo)}
+.row.e .l{background:var(--amarelo);color:var(--roxo)}
+.row.o b{color:var(--roxo)}
+.row.e b{color:var(--ouro)}
+.row b{font-weight:600}
+.gap{height:.4em}
+.list.ex{opacity:.38}
+.new{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.foot{display:flex;align-items:flex-end;gap:10px;padding-top:14px;border-top:2px dashed #cfcce6}
+.foot div{flex:1}
+.msg{margin:0}
+.sig{margin:6px 0 0;font:600 19px Fredoka,system-ui,sans-serif;color:var(--roxo)}
+.friends{flex:none;width:118px;height:78px}
+@media (prefers-reduced-motion:reduce){.bulb,.new{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="lights" id="lights" viewBox="0 0 440 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <h1 id="titulo">Feliz Natal!</h1>
+  <p class="lede">Digite seu nome e veja cada letra virar uma palavra do nosso ano no Instituto Ponte.</p>
+  <input id="nome" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Seu nome" aria-label="Seu nome">
+  <div class="box"><div class="list" id="lista"></div></div>
+  <div class="foot">
+    <div>
+      <p class="msg">Foi muito bom dividir 2026 com você. Obrigado por cada parceria! Boas festas e um 2027 lindo.</p>
+      <p class="sig" id="sig">Com carinho, Pedro</p>
+    </div>
+    <svg class="friends" viewBox="0 0 118 78" aria-hidden="true">
+      <!-- arvorezinha -->
+      <rect x="27" y="64" width="10" height="10" rx="2" fill="#a0673d"/>
+      <path d="M32 6 L56 64 Q32 70 8 64 Z" fill="#2c9e5f" stroke="#2c9e5f" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M32 9 l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#f9b233"/>
+      <circle cx="18" cy="56" r="3" fill="#d2283c"/><circle cx="46" cy="52" r="3" fill="#f9b233"/><circle cx="38" cy="30" r="2.6" fill="#65639a"/>
+      <circle cx="27" cy="44" r="2.2" fill="#24302c"/><circle cx="37" cy="44" r="2.2" fill="#24302c"/>
+      <path d="M29 49 Q32 52 35 49" fill="none" stroke="#24302c" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="22.5" cy="48.5" rx="3" ry="1.8" fill="#ff9aa8"/><ellipse cx="41.5" cy="48.5" rx="3" ry="1.8" fill="#ff9aa8"/>
+      <!-- presentinho -->
+      <rect x="66" y="40" width="46" height="34" rx="6" fill="#65639a"/>
+      <rect x="85" y="40" width="8" height="34" fill="#f9b233"/>
+      <path d="M89 40 C80 28 70 32 76 38 C79 41 85 40 89 40 C93 40 99 41 102 38 C108 32 98 28 89 40Z" fill="#f9b233"/>
+      <circle cx="76" cy="55" r="2.2" fill="#fff"/><circle cx="102" cy="55" r="2.2" fill="#fff"/>
+      <path d="M86 61 Q89 64.5 92 61" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="73" cy="60" rx="3" ry="1.8" fill="#ff9aa8"/><ellipse cx="105" cy="60" rx="3" ry="1.8" fill="#ff9aa8"/>
+    </svg>
+  </div>
+</main>
+<script>
+{
+// a primeira palavra de cada letra é a principal; as outras só entram quando a letra se repete no nome
+const W = {
+  A:['Ascensão','Aprendizado','Alegria','Acolhimento','Amizade'],
+  B:['Bolsa','Brilho','Bondade','Abraço'],
+  C:['Conquista','Coragem','Celebração','Confiança','Comunidade'],
+  'Ç':['Esperança','Força','Abraço','Celebração'],
+  D:['Dedicação','Determinação','Diversidade','Doação'],
+  E:['Educação','Ética','Esperança','Estudo'],
+  F:['Futuro','Família','Força','Felicidade'],
+  G:['Garra','Gratidão','Generosidade','Alegria'],
+  H:['Horizonte','Humildade','Sonho','Caminho'],
+  I:['Inspiração','Inovação','Ideias','Inglês'],
+  J:['Jornada','Juntos','Juventude','Projeto'],
+  K:['Feedback','Networking','Workshop'],
+  L:['Liderança','Leitura','Luz','Alegria'],
+  M:['Mentoria','Matemática','Mudança','Mundo'],
+  N:['Natal','Ensino','União','Conhecimento'],
+  O:['Oportunidade','Orientação','Olimpíadas','Ouro'],
+  P:['Ponte','Protagonismo','Parceria','Propósito'],
+  Q:['Equipe','Qualidade','Conquista','Pesquisa'],
+  R:['Responsabilidade','Resultados','Realização','Garra'],
+  S:['Solidariedade','Sonho','Superação','Sucesso'],
+  T:['Transparência','Talento','Transformação','Trajetória'],
+  U:['Universidade','União','Futuro','Juventude'],
+  V:['Vitória','Vocação','Vida','Valores'],
+  W:['Workshop','Networking'],
+  X:['Excelência','Exemplo','Experiência','Conexão'],
+  Y:['Happy New Year','Joy'],
+  Z:['Realização','Paz','Luz','Zelo']
+};
+const $ = s => document.querySelector(s);
+const inp = $('#nome'), lista = $('#lista'), titulo = $('#titulo');
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base = c => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+let prev = 0, rows = [];
+
+function keyOf(ch){ if (/ç/i.test(ch)) return 'Ç'; const b = base(ch); return /^[A-Z]$/.test(b) ? b : null; }
+function pos(word, key){
+  for (let i = 0; i < word.length; i++){
+    const isC = /ç/i.test(word[i]);
+    if (key === 'Ç' ? isC : (!isC && base(word[i]) === key)) return i;
+  }
+  return 0;
+}
+function build(name){
+  const used = new Set(), out = [];
+  for (const ch of name){
+    if (/[\s\-]/.test(ch)){ if (out.length && !out[out.length - 1].gap) out.push({gap:true}); continue; }
+    const k = keyOf(ch); if (!k) continue;
+    const w = W[k].find(x => !used.has(x)) || W[k][0];
+    used.add(w);
+    out.push({k, w, i: pos(w, k)});
+  }
+  while (out.length && out[out.length - 1].gap) out.pop();
+  return out;
+}
+// a fonte diminui sozinha para o nome inteiro caber na tela
+function fit(){
+  const words = rows.filter(r => !r.gap);
+  if (!words.length) return;
+  const longest = Math.max(...words.map(r => r.w.length));
+  const lines = words.length + (rows.length - words.length) * 0.3;
+  const box = lista.parentElement;
+  const byW = box.clientWidth / (2.2 + longest * 0.56);
+  const byH = (box.clientHeight - 24) / (lines * 1.6);
+  lista.style.fontSize = Math.max(12, Math.min(27, byW, byH)).toFixed(1) + 'px';
+}
+function render(){
+  const name = inp.value.trim();
+  rows = build(name);
+  const ex = !rows.length;
+  if (ex) rows = build('Ponte');
+  lista.classList.toggle('ex', ex);
+  const first = name.split(/\s+/)[0];
+  titulo.textContent = first ? `Feliz Natal, ${first}!` : 'Feliz Natal!';
+  let k = 0;
+  lista.innerHTML = rows.map((r, n) => r.gap ? '<div class="gap"></div>' :
+    `<div class="row ${k++ % 2 ? 'e' : 'o'}${!ex && n >= prev ? ' new' : ''}"><span class="l">${esc(r.w[r.i].toUpperCase())}</span><span>${esc(r.w.slice(0, r.i))}<b>${esc(r.w[r.i])}</b>${esc(r.w.slice(r.i + 1))}</span></div>`
+  ).join('');
+  prev = ex ? 0 : rows.length;
+  fit();
+}
+function lights(){
+  const cols = ['#f9b233','#65639a','#d2283c','#2c9e5f'];
+  let s = '<path d="M0 6Q55 30 110 6Q165 30 220 6Q275 30 330 6Q385 30 440 6" fill="none" stroke="#65639a" stroke-width="1.6"/>';
+  for (let i = 0; i < 12; i++){
+    const x = 14 + i * 37.5, t = (x % 110) / 110, y = 6 + 48 * t * (1 - t);
+    s += `<g class="bulb" style="--d:${(i % 4) * 0.6}s"><rect x="${x - 3}" y="${y - 2}" width="6" height="6" rx="1.5" fill="#65639a"/><ellipse cx="${x}" cy="${y + 12}" rx="6" ry="9" fill="${cols[i % 4]}"/><ellipse cx="${x - 2}" cy="${y + 8}" rx="1.6" ry="3" fill="#fff" opacity=".6"/></g>`;
+  }
+  $('#lights').innerHTML = s;
+}
+
+// ?nome=Ana já abre com o nome; ?de=Pedro troca a assinatura
+const q = new URLSearchParams(location.search);
+if (q.get('de')) $('#sig').textContent = 'Com carinho, ' + q.get('de').slice(0, 40);
+inp.value = (q.get('nome') || '').slice(0, 40);
+lights();
+render();
+inp.addEventListener('input', render);
+const ro = new ResizeObserver(fit); ro.observe(lista.parentElement);
+}
+</script>
+</body>
+</html>
